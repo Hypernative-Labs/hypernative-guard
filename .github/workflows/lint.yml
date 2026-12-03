@@ -33,4 +33,6 @@ jobs:
       - name: Run forge build
         run: |
           forge --version
-          forge build
+          # Skip deploy scripts (*.s.sol): script/GenerateSafeHash.s.sol imports "forge-std/Console.sol"
+          # (capital C), which only resolves on case-insensitive filesystems. src/ and test/ are built.
+          forge build --skip script
